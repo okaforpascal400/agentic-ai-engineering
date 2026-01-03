@@ -1,0 +1,113 @@
+{
+  "name": "Monnify Payment Automation (Sandbox)",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://sandbox.monnify.com/api/v1/auth/login",
+        "method": "POST",
+        "authentication": "headerAuth",
+        "options": {},
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Basic base64(API_KEY:SECRET_KEY)"
+            }
+          ]
+        }
+      },
+      "name": "Authenticate",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 2,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://sandbox.monnify.com/api/v1/transactions/search",
+        "method": "GET",
+        "authentication": "headerAuth",
+        "options": {},
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer={{$json[\"accessToken\"]}}"
+            }
+          ]
+        }
+      },
+      "name": "Fetch Transactions",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 2,
+      "position": [550, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "return items.map(item => {\n  const txn = item.json;\n  return {\n    json: {\n      provider: 'Monnify',\n      reference: txn.paymentReference,\n      amount: txn.amountPaid,\n      currency: txn.currency,\n      status: txn.paymentStatus,\n      method: txn.paymentMethod,\n      customer: txn.customer ? txn.customer.email : '',\n      date: txn.paidOn\n    }\n  };\n});"
+      },
+      "name": "Clean Data",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [850, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "sheetId": "YOUR_SHEET_ID",
+        "range": "Sheet1!A:G",
+        "options": {},
+        "columns": [
+          "Reference",
+          "Amount",
+          "Currency",
+          "Status",
+          "Method",
+          "Customer",
+          "Date"
+        ]
+      },
+      "name": "Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 2,
+      "position": [1150, 300],
+      "credentials": {
+        "googleApi": "YOUR_GOOGLE_SHEETS_CREDENTIAL"
+      }
+    }
+  ],
+  "connections": {
+    "Authenticate": {
+      "main": [
+        [
+          {
+            "node": "Fetch Transactions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Transactions": {
+      "main": [
+        [
+          {
+            "node": "Clean Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Data": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+Using this attached photo as exact facial reference, improve on the high-resolution, studio-quality professional headshot. Maintain 100% of my facial features, including face shape, skin tone, beard, and hairline. Apply soft, even lighting and a neutral beige background. maintain same dress but make it more suitable for a LinkedIn profile picture.
+
+
+
+
+Speed without security is a risk, i also maintain that Security without speed is a bottleneck.
+
+In my journey leading cloud security initiatives—especially in regulated environments like fintech and healthcare—I’ve helped bridge the gap between security and delivery. From implementing PCI-DSS controls in CI/CD pipelines to using tools like SonarCloud, Terraform, and Kubernetes for secure deployments, I’ve learned this:
+
+Security must shift left, integrate deep, and scale wide.
+
+
+Embedding compliance into infrastructure as code
+
+Automating threat modeling and static analysis
+
+Making DevOps teams accountable for security outcomes
+
+Creating cloud-native guardrails, not roadblocks
+
+🎯 Global teams don’t need more fire drills. They need secure-by-design architecture and engineers who understand both the business impact and the technical debt of poor security.
+
+I’m always looking to connect with companies that care deeply about resilient systems, compliance-first DevOps, and building secure digital experiences from Day 1.

@@ -1,0 +1,17 @@
+ I have this content to post on my Linkedin....."I'm Excited to share that I’m now a Google Professional Cloud Security Engineer! 
+
+
+
+This certification is a major milestone in my mission to secure cloud environments, drive innovation, and build trust in the ever-evolving world of cloud technology. 
+
+
+
+Thanks to Judith Levi, Moses Daniel, and my Cloud Security community for supporting me on this journey! Let’s keep pushing the boundaries of what’s possible in securing various workloads..."
+
+
+But i have this Google cloud quetsion, i want you to make a scenario out of this using this question here, add your response to the post i made above! make it relate t the post...."You	manage	one	of	your	organization's	Google	Cloud	projects	(Project	A).	A	VPC	Service	Control	(SC)	perimeter	is
+ blocking	API	access	requests	to	this	project,	including	Pub/Sub.	A	resource	running	under	a	service	account	in
+ another	project	(Project	B)	needs	to	collect	messages	from	a	Pub/Sub	topic	in	your	project.	Project	B	is	not
+ included	in	a	VPC	SC	perimeter.	You	need	to	provide	access	from	Project	B	to	the	Pub/Sub	topic	in	Project	A	using
+ the	principle	of	least	privilege.
+ What	should	you	do?"
